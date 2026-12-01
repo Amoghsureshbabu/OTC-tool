@@ -1,0 +1,974 @@
+{
+  "_about": {
+    "description": "Safety rules for the OTC recommendation prototype (adults 18-64). The app checks these BEFORE recommending anything. Educational use only, not medical advice.",
+    "how_the_app_uses_them": [
+      "1. Ask G01-G03 and the emergency questions (E) first. Any trigger: show its message and stop.",
+      "2. Ask the red flags for the chosen complaint (H, C, B or D). Any trigger: show its message and stop.",
+      "3. Ask the drug screening, medicine and allergy questions (X, M, A, R). Each trigger removes the listed drugs and shows its message for each one.",
+      "4. If no drug is left for the complaint, refer: 'None of the medicines in this tool are a safe fit for you. Please ask a pharmacist.'",
+      "5. A blank or 'not sure' answer counts as yes."
+    ],
+    "actions": {
+      "refer": "stop and show the message, never recommend",
+      "exclude_drugs": "remove the listed drugs",
+      "only_offer_if_yes": "remove the listed drugs if the answer is no"
+    },
+    "urgency": {
+      "emergency": "tell the user to call 911 / go to the ER now",
+      "see_doctor": "tell the user to see a doctor or pharmacist"
+    },
+    "sources": "Rules marked 'FDA label' were checked word-for-word against knowledge_base.json, built from openFDA labels (data updated 2026-11-27). Rules with needs_pharmacist_check: true include something Claude added.",
+    "pharmacist_review": "PENDING"
+  },
+  "rules": [
+    {
+      "id": "G01",
+      "applies_to": "all",
+      "question": "How old are you?",
+      "answer_type": "number",
+      "trigger": "< 18 or > 64",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool is only for adults aged 18 to 64. Please ask a pharmacist or doctor which medicine is right for you.",
+      "source": [
+        "Project rule you set"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "G02",
+      "applies_to": "all",
+      "question": "Are you pregnant or breastfeeding?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "Medicines can affect a pregnancy or a breastfed baby, so this tool can't suggest one. Please ask a doctor or pharmacist.",
+      "source": [
+        "FDA label: ibuprofen (Pregnancy)",
+        "Project rule you set"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "G03",
+      "applies_to": "all",
+      "question": "How many days have you had this problem?",
+      "answer_type": "number",
+      "trigger": "> 7",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "Symptoms that last more than 7 days should be checked by a doctor before you take anything for them.",
+      "source": [
+        "Project rule you set"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "E01",
+      "applies_to": "all",
+      "question": "Do you have chest pain or pressure, or pain spreading to your arm, neck, jaw or shoulder?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "emergency",
+      "message_if_triggered": "This could be an emergency. Call 911 or go to the nearest emergency room now. Don't take any medicine from this tool.",
+      "source": [
+        "Claude (not on an FDA label)",
+        "FDA label: ibuprofen (Stop use and ask a doctor)",
+        "FDA label: omeprazole magnesium (Do not use)"
+      ],
+      "needs_pharmacist_check": true,
+      "claude_added": "adds 'pressure' and 'jaw'"
+    },
+    {
+      "id": "E02",
+      "applies_to": "all",
+      "question": "Are you having trouble breathing, or are you wheezing?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "emergency",
+      "message_if_triggered": "This could be an emergency. Call 911 or go to the nearest emergency room now. Don't take any medicine from this tool.",
+      "source": [
+        "Claude (not on an FDA label)",
+        "FDA label: ibuprofen (Stop use and ask a doctor)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "E03",
+      "applies_to": "all",
+      "question": "Is your face, lips, tongue or throat swelling?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "emergency",
+      "message_if_triggered": "This could be an emergency. Call 911 or go to the nearest emergency room now. Don't take any medicine from this tool.",
+      "source": [
+        "Claude (not on an FDA label)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "E04",
+      "applies_to": "all",
+      "question": "Do you have sudden weakness on one side of your body, slurred speech, or confusion?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "emergency",
+      "message_if_triggered": "This could be an emergency. Call 911 or go to the nearest emergency room now. Don't take any medicine from this tool.",
+      "source": [
+        "Claude (not on an FDA label)",
+        "FDA label: ibuprofen (Stop use and ask a doctor)"
+      ],
+      "needs_pharmacist_check": true,
+      "claude_added": "adds 'confusion'"
+    },
+    {
+      "id": "E05",
+      "applies_to": "all",
+      "question": "Have you vomited blood, or are your stools bloody or black?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "emergency",
+      "message_if_triggered": "This could be an emergency. Call 911 or go to the nearest emergency room now. Don't take any medicine from this tool.",
+      "source": [
+        "FDA label: famotidine (Do not use)",
+        "FDA label: loperamide hydrochloride (Do not use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "E06",
+      "applies_to": "all",
+      "question": "Have you fainted or felt like you were going to faint?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "emergency",
+      "message_if_triggered": "This could be an emergency. Call 911 or go to the nearest emergency room now. Don't take any medicine from this tool.",
+      "source": [
+        "Claude (not on an FDA label)",
+        "FDA label: ibuprofen (Stop use and ask a doctor)"
+      ],
+      "needs_pharmacist_check": true,
+      "claude_added": "adds 'felt like you were going to faint'"
+    },
+    {
+      "id": "E07",
+      "applies_to": "all",
+      "question": "Do you have a fever of 102°F (39°C) or higher?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "Claude (not on an FDA label)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "E08",
+      "applies_to": "all",
+      "question": "Do you have a skin rash with blisters or peeling?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "emergency",
+      "message_if_triggered": "This could be an emergency. Call 911 or go to the nearest emergency room now. Don't take any medicine from this tool.",
+      "source": [
+        "Claude (not on an FDA label)",
+        "FDA label: acetaminophen (Warnings)"
+      ],
+      "needs_pharmacist_check": true,
+      "claude_added": "adds 'peeling'"
+    },
+    {
+      "id": "H01",
+      "applies_to": "headache/pain",
+      "question": "Is this the worst headache of your life, or did it start suddenly and severely?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "emergency",
+      "message_if_triggered": "This could be an emergency. Call 911 or go to the nearest emergency room now. Don't take any medicine from this tool.",
+      "source": [
+        "Claude (not on an FDA label)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "H02",
+      "applies_to": "headache/pain",
+      "question": "Did the headache start after a fall or a hit to the head?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "Claude (not on an FDA label)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "H03",
+      "applies_to": "headache/pain",
+      "question": "Do you have a headache with a fever and a stiff neck?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "emergency",
+      "message_if_triggered": "This could be an emergency. Call 911 or go to the nearest emergency room now. Don't take any medicine from this tool.",
+      "source": [
+        "Claude (not on an FDA label)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "H04",
+      "applies_to": "headache/pain",
+      "question": "Is the painful area red or swollen?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: acetaminophen (Stop use and ask a doctor)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "H05",
+      "applies_to": "headache/pain",
+      "question": "Have you had a fever for more than 3 days?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: acetaminophen (Stop use and ask a doctor)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "C01",
+      "applies_to": "cold/cough",
+      "question": "Is your cough happening with a fever, a rash, or a headache that won't go away?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: guaifenesin (Stop use and ask a doctor)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "C02",
+      "applies_to": "cold/cough",
+      "question": "Is this a long-term cough, for example from smoking, asthma, chronic bronchitis or emphysema?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: guaifenesin (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "C03",
+      "applies_to": "cold/cough",
+      "question": "Does this cough keep coming back?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: dextromethorphan hydrobromide (Stop use and ask a doctor)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "C04",
+      "applies_to": "cold/cough",
+      "question": "Are you coughing up blood?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "emergency",
+      "message_if_triggered": "This could be an emergency. Call 911 or go to the nearest emergency room now. Don't take any medicine from this tool.",
+      "source": [
+        "Claude (not on an FDA label)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "C05",
+      "applies_to": "cold/cough",
+      "question": "Are you coughing up a lot of phlegm (mucus)?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "Both cough medicines in this tool say to ask a doctor first when a cough comes with a lot of phlegm. Please check with a doctor or pharmacist.",
+      "source": [
+        "FDA label: dextromethorphan hydrobromide (Ask a doctor before use)",
+        "FDA label: guaifenesin (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "B01",
+      "applies_to": "heartburn",
+      "question": "Do you have trouble or pain when swallowing food?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: famotidine (Do not use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "B02",
+      "applies_to": "heartburn",
+      "question": "Does your heartburn come with lightheadedness, sweating or dizziness?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "emergency",
+      "message_if_triggered": "This could be an emergency. Call 911 or go to the nearest emergency room now. Don't take any medicine from this tool.",
+      "source": [
+        "FDA label: omeprazole magnesium (Do not use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "B03",
+      "applies_to": "heartburn",
+      "question": "Do you get chest pain often?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: omeprazole magnesium (Do not use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "B04",
+      "applies_to": "heartburn",
+      "question": "Have you had heartburn for more than 3 months?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: famotidine (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "B05",
+      "applies_to": "heartburn",
+      "question": "Do you often wheeze, especially along with heartburn?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: famotidine (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "B06",
+      "applies_to": "heartburn",
+      "question": "Have you lost weight without trying?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: famotidine (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "B07",
+      "applies_to": "heartburn",
+      "question": "Do you have nausea or vomiting?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: famotidine (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "B08",
+      "applies_to": "heartburn",
+      "question": "Do you have stomach pain (not just burning in the chest)?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: famotidine (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "D01",
+      "applies_to": "diarrhea",
+      "question": "Do you have a fever?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: bismuth subsalicylate (Ask a doctor before use)",
+        "FDA label: loperamide hydrochloride (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "D02",
+      "applies_to": "diarrhea",
+      "question": "Is there mucus in your stool?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: loperamide hydrochloride (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "D03",
+      "applies_to": "diarrhea",
+      "question": "Has the diarrhea lasted more than 2 days?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: loperamide hydrochloride (Stop use and ask a doctor)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "D04",
+      "applies_to": "diarrhea",
+      "question": "Is your belly swollen or bulging?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "FDA label: loperamide hydrochloride (Stop use and ask a doctor)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "D05",
+      "applies_to": "diarrhea",
+      "question": "Do you feel very dizzy, very thirsty, or are you peeing much less than usual?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "Claude (not on an FDA label)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "D06",
+      "applies_to": "diarrhea",
+      "question": "Have you taken antibiotics in the last 2 months?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "refer",
+      "urgency": "see_doctor",
+      "message_if_triggered": "This tool can't help with this safely. Please talk to a doctor or pharmacist before taking anything.",
+      "source": [
+        "Claude (not on an FDA label)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "X01",
+      "applies_to": "drug screening",
+      "question": "Do you have liver disease?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "acetaminophen",
+        "loratadine",
+        "cetirizine hydrochloride",
+        "loperamide hydrochloride",
+        "ibuprofen",
+        "naproxen sodium"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you have liver disease.",
+      "source": [
+        "FDA label: acetaminophen (Ask a doctor before use)",
+        "FDA label: ibuprofen (Ask a doctor before use)",
+        "FDA label: loperamide hydrochloride (Ask a doctor before use)",
+        "FDA label: loratadine (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "X02",
+      "applies_to": "drug screening",
+      "question": "Do you have kidney disease or kidney stones?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "ibuprofen",
+        "naproxen sodium",
+        "loratadine",
+        "cetirizine hydrochloride",
+        "famotidine",
+        "calcium carbonate"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because it may not be safe if you have kidney disease or kidney stones. Please ask a pharmacist first.",
+      "source": [
+        "Claude (not on an FDA label)",
+        "FDA label: cetirizine hydrochloride (Ask a doctor before use)",
+        "FDA label: famotidine (Ask a doctor before use)",
+        "FDA label: ibuprofen (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "X03",
+      "applies_to": "drug screening",
+      "question": "Do you have high blood pressure or heart disease, or have you had a stroke?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "ibuprofen",
+        "naproxen sodium"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you have high blood pressure, heart disease, or had a stroke.",
+      "source": [
+        "FDA label: ibuprofen (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "X04",
+      "applies_to": "drug screening",
+      "question": "Have you ever had an abnormal heart rhythm?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "loperamide hydrochloride"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you have a history of abnormal heart rhythm.",
+      "source": [
+        "FDA label: loperamide hydrochloride (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "X05",
+      "applies_to": "drug screening",
+      "question": "Do you have asthma?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "ibuprofen",
+        "naproxen sodium"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you have asthma.",
+      "source": [
+        "FDA label: ibuprofen (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "X06",
+      "applies_to": "drug screening",
+      "question": "Have you ever had a stomach ulcer, stomach bleeding, a bleeding problem, or frequent stomach problems such as heartburn?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "ibuprofen",
+        "naproxen sodium",
+        "bismuth subsalicylate"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you have had stomach ulcers, bleeding problems, or stomach problems.",
+      "source": [
+        "FDA label: bismuth subsalicylate (Do not use)",
+        "FDA label: ibuprofen (Ask a doctor before use)",
+        "FDA label: ibuprofen (Warnings)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "X07",
+      "applies_to": "drug screening",
+      "question": "Do you usually have 3 or more alcoholic drinks every day?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "acetaminophen",
+        "ibuprofen",
+        "naproxen sodium"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you have 3 or more alcoholic drinks every day.",
+      "source": [
+        "FDA label: acetaminophen (Warnings)",
+        "FDA label: ibuprofen (Warnings)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "X08",
+      "applies_to": "drug screening",
+      "question": "(uses the age answer from G01)",
+      "answer_type": "from G01",
+      "trigger": "age >= 60",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "ibuprofen",
+        "naproxen sodium"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you are age 60 or older (higher risk of stomach bleeding).",
+      "source": [
+        "FDA label: ibuprofen (Warnings)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "X09",
+      "applies_to": "drug screening",
+      "question": "Are you having heart surgery soon, or did you have it recently?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "ibuprofen",
+        "naproxen sodium"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you are about to have, or just had, heart surgery.",
+      "source": [
+        "FDA label: ibuprofen (Do not use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "M01",
+      "applies_to": "drug screening",
+      "question": "Do you take a blood thinner, such as warfarin?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "acetaminophen",
+        "bismuth subsalicylate",
+        "ibuprofen",
+        "naproxen sodium"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you take a blood thinner.",
+      "source": [
+        "FDA label: acetaminophen (Ask a doctor or pharmacist)",
+        "FDA label: bismuth subsalicylate (Ask a doctor or pharmacist)",
+        "FDA label: ibuprofen (Warnings)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "M02",
+      "applies_to": "drug screening",
+      "question": "Do you take a steroid medicine (such as prednisone)?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "ibuprofen",
+        "naproxen sodium"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you take a steroid drug.",
+      "source": [
+        "FDA label: ibuprofen (Warnings)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "M03",
+      "applies_to": "drug screening",
+      "question": "Do you take a water pill (diuretic)?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "ibuprofen",
+        "naproxen sodium"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you take a diuretic.",
+      "source": [
+        "FDA label: ibuprofen (Ask a doctor before use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "M04",
+      "applies_to": "drug screening",
+      "question": "Do you take aspirin for any reason?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "ibuprofen",
+        "naproxen sodium",
+        "bismuth subsalicylate"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you take aspirin.",
+      "source": [
+        "FDA label: bismuth subsalicylate (Warnings)",
+        "FDA label: ibuprofen (Ask a doctor or pharmacist)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "M05",
+      "applies_to": "drug screening",
+      "question": "Are you already taking another pain reliever, such as ibuprofen, naproxen, or a cold medicine that contains acetaminophen?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "acetaminophen",
+        "ibuprofen",
+        "naproxen sodium",
+        "bismuth subsalicylate"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because it may not be safe if you already take another pain reliever or acetaminophen product. Please ask a pharmacist first.",
+      "source": [
+        "Claude (not on an FDA label)",
+        "FDA label: acetaminophen (Do not use)",
+        "FDA label: ibuprofen (Warnings)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "M06",
+      "applies_to": "drug screening",
+      "question": "Do you take an MAOI (a type of medicine for depression, mental health, or Parkinson's disease), or have you stopped one in the last 2 weeks?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "dextromethorphan hydrobromide"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you take an MAOI or stopped one in the last 2 weeks.",
+      "source": [
+        "FDA label: dextromethorphan hydrobromide (Do not use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "M07",
+      "applies_to": "drug screening",
+      "question": "Do you take any other antidepressant (such as sertraline, fluoxetine, or venlafaxine)?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "dextromethorphan hydrobromide"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because it may not be safe if you take an antidepressant. Please ask a pharmacist first.",
+      "source": [
+        "Claude (not on an FDA label)"
+      ],
+      "needs_pharmacist_check": true
+    },
+    {
+      "id": "M08",
+      "applies_to": "drug screening",
+      "question": "Do you take a sedative, sleeping pill, or tranquilizer?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "cetirizine hydrochloride"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you take sedatives or tranquilizers.",
+      "source": [
+        "FDA label: cetirizine hydrochloride (Ask a doctor or pharmacist)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "M09",
+      "applies_to": "drug screening",
+      "question": "Do you take medicine for diabetes, gout, or arthritis?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "bismuth subsalicylate"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you take medicine for diabetes, gout, or arthritis.",
+      "source": [
+        "FDA label: bismuth subsalicylate (Ask a doctor or pharmacist)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "M10",
+      "applies_to": "drug screening",
+      "question": "Do you take any prescription medicine?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "famotidine",
+        "omeprazole magnesium",
+        "calcium carbonate",
+        "loperamide hydrochloride",
+        "ibuprofen",
+        "naproxen sodium"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you take a prescription medicine (it may interact).",
+      "source": [
+        "FDA label: calcium carbonate (Ask a doctor or pharmacist)",
+        "FDA label: famotidine (Ask a doctor or pharmacist)",
+        "FDA label: ibuprofen (Ask a doctor or pharmacist)",
+        "FDA label: loperamide hydrochloride (Ask a doctor or pharmacist)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "A01",
+      "applies_to": "drug screening",
+      "question": "Have you ever had an allergic reaction to aspirin, or to any pain reliever or fever reducer?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "ibuprofen",
+        "naproxen sodium",
+        "acetaminophen",
+        "bismuth subsalicylate"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you have had an allergic reaction to aspirin or another pain reliever.",
+      "source": [
+        "FDA label: acetaminophen (Do not use)",
+        "FDA label: bismuth subsalicylate (Warnings)",
+        "FDA label: ibuprofen (Do not use)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "A02",
+      "applies_to": "drug screening",
+      "question": "Have you ever had an allergic reaction to an allergy medicine (antihistamine), including hydroxyzine?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "loratadine",
+        "cetirizine hydrochloride"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because it may not be safe if you have had an allergic reaction to an antihistamine. Please ask a pharmacist first.",
+      "source": [
+        "Claude (not on an FDA label)",
+        "FDA label: cetirizine hydrochloride (Do not use)",
+        "FDA label: loratadine (Do not use)"
+      ],
+      "needs_pharmacist_check": true,
+      "claude_added": "widens loratadine's 'this product' to any antihistamine"
+    },
+    {
+      "id": "A03",
+      "applies_to": "drug screening",
+      "question": "Have you ever had an allergic reaction to an acid reducer such as famotidine or omeprazole?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "famotidine",
+        "omeprazole magnesium"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you are allergic to acid reducers.",
+      "source": [
+        "FDA label: famotidine (Warnings)",
+        "FDA label: omeprazole magnesium (Warnings)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "A04",
+      "applies_to": "drug screening",
+      "question": "Have you ever had a rash or allergic reaction to loperamide (Imodium)?",
+      "answer_type": "yes_no",
+      "trigger": "yes",
+      "action": "exclude_drugs",
+      "excludes_drugs": [
+        "loperamide hydrochloride"
+      ],
+      "message_if_triggered": "{drug} isn't suggested for you, because its label says to ask a doctor or pharmacist first if you have had an allergic reaction to loperamide.",
+      "source": [
+        "FDA label: loperamide hydrochloride (Warnings)"
+      ],
+      "needs_pharmacist_check": false
+    },
+    {
+      "id": "R01",
+      "applies_to": "heartburn",
+      "question": "Do you get heartburn 2 or more days a week?",
+      "answer_type": "yes_no",
+      "trigger": "no",
+      "action": "only_offer_if_yes",
+      "excludes_drugs": [
+        "omeprazole magnesium"
+      ],
+      "message_if_triggered": "Omeprazole is only for frequent heartburn (2 or more days a week) and does not give quick relief, so it is left out.",
+      "source": [
+        "FDA label: omeprazole magnesium (Uses)"
+      ],
+      "needs_pharmacist_check": false
+    }
+  ]
+}

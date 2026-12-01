@@ -1,0 +1,307 @@
+{
+  "_about": {
+    "description": "Knowledge base for an educational OTC recommendation prototype (adults 18-64). Educational use only, not medical advice.",
+    "source": "openFDA drug label API (https://open.fda.gov/apis/drug/label/), data last updated 2026-11-27. Safety text is copied from each FDA Drug Facts label; 'not on label' means the label has no such section.",
+    "pharmacist_review": "PENDING",
+    "complaints": [
+      "headache/pain",
+      "allergies",
+      "cold/cough",
+      "heartburn",
+      "diarrhea"
+    ]
+  },
+  "drugs": [
+    {
+      "generic_name": "acetaminophen",
+      "strength_and_form": "Active ingredient (in each gelcap) Acetaminophen 500 mg",
+      "label_product": "Pain Reliever Extra Strength (Valu Merchandisers Company)",
+      "label_set_id": "0005aafa-08f8-4990-a54d-cc097195708f",
+      "label_effective_date": "20260102",
+      "complaints": [
+        "headache/pain"
+      ],
+      "label_uses": "Uses temporarily relieves minor aches and pains due to: headache the common cold backache minor pain of arthritis toothache muscular aches premenstrual and menstrual cramps temporarily reduces fever",
+      "adult_dose": "2 gelcaps every 6 hours while symptoms last",
+      "max_per_day": "6 gelcaps in 24 hours, unless directed by a doctor; do not take for more than 10 days unless directed by a doctor",
+      "label_directions_full": "Directions do not take more than directed adults and children 12 years and over take 2 gelcaps every 6 hours while symptoms last do not take more than 6 gelcaps in 24 hours, unless directed by a doctor do not take for more than 10 days unless directed by a doctor children under 12 years: ask a doctor",
+      "do_not_use": "you are allergic to acetaminophen or any of the inactive ingredients in this product with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist.",
+      "ask_doctor": "liver disease.",
+      "ask_doctor_or_pharmacist": "taking the blood thinning drug warfarin.",
+      "stop_use": "new symptoms occur pain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days redness or swelling is present These could be signs of a serious condition.",
+      "pregnancy_or_breast_feeding": "ask a health professional before use.",
+      "when_using": "not on label",
+      "other_label_warnings": {
+        "Liver warning": "This product contains acetaminophen. Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product",
+        "Allergy alert": "Acetaminophen may cause severe skin reactions. Symptoms may include: skin reddening blisters rash If a skin reaction occurs, stop use and seek medical help right away."
+      },
+      "source_notes": []
+    },
+    {
+      "generic_name": "ibuprofen",
+      "strength_and_form": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+      "label_product": "Ibuprofen Dye Free (CVS Pharmacy)",
+      "label_set_id": "00653b7c-7099-487e-9a01-e89781c21323",
+      "label_effective_date": "20260429",
+      "complaints": [
+        "headache/pain"
+      ],
+      "label_uses": "Uses temporarily relieves minor aches and pains due to: headache toothache backache menstrual cramps the common cold muscular aches minor pain of arthritis temporarily reduces fever",
+      "adult_dose": "1 tablet every 4 to 6 hours while symptoms persist; if pain or fever does not respond to 1 tablet, 2 tablets may be used",
+      "max_per_day": "6 tablets in 24 hours, unless directed by a doctor",
+      "label_directions_full": "Directions do not take more than directed the smallest effective dose should be used adults and children 12 years and over: take 1 tablet every 4 to 6 hours while symptoms persist if pain or fever does not respond to 1 tablet, 2 tablets may be used do not exceed 6 tablets in 24 hours, unless directed by a doctor children under 12 years: ask a doctor",
+      "do_not_use": "you have ever had an allergic reaction to any other pain reliever/fever reducer right before or after heart surgery",
+      "ask_doctor": "stomach bleeding warning applies to you you have a history of stomach problems, such as heartburn you have high blood pressure, heart disease, liver cirrhosis, kidney disease, asthma, or had a stroke you are taking a diuretic you have problems or serious side effects from taking pain relievers or fever reducers",
+      "ask_doctor_or_pharmacist": "under a doctor's care for any serious condition taking aspirin for heart attack or stroke, because ibuprofen may decrease this benefit of aspirin taking any other drug",
+      "stop_use": "you experience any of the following signs of stomach bleeding: feel faint have bloody or black stools vomit blood have stomach pain that does not get better you have symptoms of heart problems or stroke: chest pain slurred speech trouble breathing leg swelling weakness in one part or side of body pain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days redness or swelling is present in the painful area any new symptoms appear",
+      "pregnancy_or_breast_feeding": "ask a health professional before use. It is especially important not to use ibuprofen at 20 weeks or later in pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery.",
+      "when_using": "take with food or milk if stomach upset occurs",
+      "other_label_warnings": {
+        "Allergy alert": "Ibuprofen may cause a severe allergic reaction, especially in people allergic to aspirin. Symptoms may include: rash facial swelling asthma (wheezing) hives skin reddening shock blisters If an allergic reaction occurs, stop use and seek medical help right away.",
+        "Stomach bleeding warning": "This product contains an NSAID, which may cause severe stomach bleeding. The chance is higher if you: take more or for a longer time than directed take a blood thinning (anticoagulant) or steroid drug have had stomach ulcers or bleeding problems have 3 or more alcoholic drinks every day while using this product are age 60 or older take other drugs containing prescription or nonprescription NSAIDs [aspirin, ibuprofen, naproxen, or others]",
+        "Heart attack and stroke warning": "NSAIDs, except aspirin, increase the risk of heart attack, heart failure, and stroke. These can be fatal. The risk is higher if you use more than directed or for longer than directed."
+      },
+      "source_notes": []
+    },
+    {
+      "generic_name": "naproxen sodium",
+      "strength_and_form": "Active ingredient (in each caplet) Naproxen sodium 220 mg (naproxen 200 mg) (NSAID)* *nonsteroidal anti-inflammatory drug",
+      "label_product": "up and up naproxen sodium (Target Corporation)",
+      "label_set_id": "00bd8490-f280-4336-b13d-0e11c0bf4586",
+      "label_effective_date": "20251104",
+      "complaints": [
+        "headache/pain"
+      ],
+      "label_uses": "Uses temporarily relieves minor aches and pains due to: minor pain of arthritis muscular aches backache menstrual cramps headache toothache the common cold temporarily reduces fever",
+      "adult_dose": "1 caplet every 8 to 12 hours while symptoms last; for the first dose you may take 2 caplets within the first hour; drink a full glass of water with each dose",
+      "max_per_day": "3 caplets in a 24-hour period; do not exceed 2 caplets in any 8- to 12-hour period",
+      "label_directions_full": "Directions do not take more than directed the smallest effective dose should be used drink a full glass of water with each dose Adults and children 12 years and older: take 1 caplet every 8 to 12 hours while symptoms last for the first dose you may take 2 caplets within the first hour do not exceed 2 caplets in any 8- to 12-hour period do not exceed 3 caplets in a 24-hour period Children under 12 years: ask a doctor",
+      "do_not_use": "you have ever had an allergic reaction to any other pain reliever/fever reducer right before or after heart surgery",
+      "ask_doctor": "the stomach bleeding warning applies to you you have a history of stomach problems, such as heartburn you have high blood pressure, heart disease, liver cirrhosis, kidney disease, asthma, or had a stroke you are taking a diuretic you have problems or serious side effects from taking pain relievers or fever reducers",
+      "ask_doctor_or_pharmacist": "under a doctor’s care for any serious condition taking aspirin for heart attack or stroke, because naproxen may decrease this benefit of aspirin taking any other drug",
+      "stop_use": "you experience any of the following signs of stomach bleeding: feel faint vomit blood have bloody or black stools have stomach pain that does not get better you have symptoms of heart problems or stroke: chest pain trouble breathing weakness in one part or side of body slurred speech leg swelling pain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days you have difficulty swallowing it feels like the pill is stuck in your throat redness or swelling is present in the painful area any new symptoms appear",
+      "pregnancy_or_breast_feeding": "ask a health professional before use. It is especially important not to use naproxen sodium at 20 weeks or later in pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery.",
+      "when_using": "take with food or milk if stomach upset occurs",
+      "other_label_warnings": {
+        "Allergy alert": "Naproxen sodium may cause a severe allergic reaction, especially in people allergic to aspirin. Symptoms may include: hives facial swelling asthma (wheezing) shock skin reddening rash blisters If an allergic reaction occurs, stop use and seek medical help right away.",
+        "Stomach bleeding warning": "This product contains an NSAID, which may cause severe stomach bleeding. The chance is higher if you are age 60 or older have had stomach ulcers or bleeding problems take a blood thinning (anticoagulant) or steroid drug take other drugs containing prescription or nonprescription NSAIDs (aspirin, ibuprofen, naproxen, or others) have 3 or more alcoholic drinks every day while using this product take more or for a longer time than directed",
+        "Heart attack and stroke warning": "NSAIDs, except aspirin, increase the risk of heart attack, heart failure, and stroke. These can be fatal. The risk is higher if you use more than directed or for longer than directed."
+      },
+      "source_notes": []
+    },
+    {
+      "generic_name": "loratadine",
+      "strength_and_form": "Active ingredient (in each tablet) Loratadine 10 mg",
+      "label_product": "allergy relief (CVS Pharmacy)",
+      "label_set_id": "0038bc38-c205-4d8d-ab78-1abbcd76829e",
+      "label_effective_date": "20260225",
+      "complaints": [
+        "allergies"
+      ],
+      "label_uses": "Uses temporarily relieves these symptoms due to hay fever or other upper respiratory allergies: runny nose itchy, watery eyes sneezing itching of the nose or throat",
+      "adult_dose": "1 tablet daily",
+      "max_per_day": "1 tablet in 24 hours",
+      "label_directions_full": "Directions adults and children 6 years and over 1 tablet daily; not more than 1 tablet in 24 hours children under 6 years of age ask a doctor consumers with liver or kidney disease ask a doctor",
+      "do_not_use": "you have ever had an allergic reaction to this product or any of its ingredients",
+      "ask_doctor": "liver or kidney disease. Your doctor should determine if you need a different dose.",
+      "ask_doctor_or_pharmacist": "not on label",
+      "stop_use": "an allergic reaction to this product occurs. Seek medical help right away.",
+      "pregnancy_or_breast_feeding": "ask a health professional before use.",
+      "when_using": "do not take more than directed. Taking more than directed may cause drowsiness.",
+      "other_label_warnings": {},
+      "source_notes": []
+    },
+    {
+      "generic_name": "cetirizine hydrochloride",
+      "strength_and_form": "Active ingredient (in each tablet) Cetirizine HCl 10 mg",
+      "label_product": "cetirizine hydrochloride (PD-Rx Pharmaceuticals, Inc.)",
+      "label_set_id": "03c0a599-072a-10ef-e063-6394a90a9698",
+      "label_effective_date": "20261103",
+      "complaints": [
+        "allergies"
+      ],
+      "label_uses": "Uses temporarily relieves these symptoms due to hay fever or other upper respiratory allergies: runny nose sneezing itchy, watery eyes itching of the nose or throat",
+      "adult_dose": "one 10 mg tablet once daily (a 5 mg product may be appropriate for less severe symptoms)",
+      "max_per_day": "one 10 mg tablet in 24 hours; adults 65 years and over: ask a doctor",
+      "label_directions_full": "Directions adults and children 6 years and over one 10 mg tablet once daily; do not take more than one 10 mg tablet in 24 hours. A 5 mg product may be appropriate for less severe symptoms. adults 65 years and over ask a doctor children under 6 years of age ask a doctor consumers with liver or kidney disease ask a doctor",
+      "do_not_use": "you have ever had an allergic reaction to this product or any of its ingredients or to an antihistamine containing hydroxyzine.",
+      "ask_doctor": "liver or kidney disease. Your doctor should determine if you need a different dose.",
+      "ask_doctor_or_pharmacist": "taking sedatives or tranquilizers.",
+      "stop_use": "an allergic reaction to this product occurs. Seek medical help right away.",
+      "pregnancy_or_breast_feeding": "if breast-feeding: not recommended if pregnant: ask a health professional before use.",
+      "when_using": "drowsiness may occur avoid alcoholic drinks alcohol, sedatives, and tranquilizers may increase drowsiness be careful when driving a motor vehicle or operating machinery",
+      "other_label_warnings": {},
+      "source_notes": []
+    },
+    {
+      "generic_name": "guaifenesin",
+      "strength_and_form": "Active Ingredient (in each extended-release bi-layer tablet) Guaifenesin 1200 mg",
+      "label_product": "Guaifenesin (SAM'S WEST INC)",
+      "label_set_id": "00c40e3b-6962-dfb4-e063-6294a90afec6",
+      "label_effective_date": "20251219",
+      "complaints": [
+        "cold/cough"
+      ],
+      "label_uses": "Uses helps loosen phlegm (mucus) and thin bronchial secretions to rid the bronchial passageways of bothersome mucus and make coughs more productive",
+      "adult_dose": "1 tablet every 12 hours; do not crush, chew, or break tablet; take with a full glass of water",
+      "max_per_day": "2 tablets in 24 hours",
+      "label_directions_full": "Directions do not crush, chew, or break tablet take with a full glass of water this product can be administered without regard for timing of meals adults and children 12 years of age and over: 1 tablet every 12 hours. Do not exceed 2 tablets in 24 hours. children under 12 years of age: do not use",
+      "do_not_use": "for children under 12 years of age",
+      "ask_doctor": "persistent or chronic cough such as occurs with smoking, asthma, chronic bronchitis, or emphysema cough accompanied by too much phlegm (mucus)",
+      "ask_doctor_or_pharmacist": "not on label",
+      "stop_use": "cough lasts more than 7 days, comes back, or occurs with fever, rash, or persistent headache. These could be signs of a serious illness.",
+      "pregnancy_or_breast_feeding": "ask a health professional before use",
+      "when_using": "not on label",
+      "other_label_warnings": {},
+      "source_notes": [
+        "Do not use: no separate section; text taken from the label's warnings section"
+      ]
+    },
+    {
+      "generic_name": "dextromethorphan hydrobromide",
+      "strength_and_form": "Active ingredient (in each soft gelatin capsule) Dextromethorphan HBr, USP 15 mg",
+      "label_product": "Dextromethorphan Hydrobromide (Softgel Healthcare Pvt Ltd)",
+      "label_set_id": "20f7c1a9-fc4d-1f51-e063-6394a90a8be3",
+      "label_effective_date": "20261008",
+      "complaints": [
+        "cold/cough"
+      ],
+      "label_uses": "Use temporarily relieves cough due to minor throat and bronchial irritation as may occur with a cold.",
+      "adult_dose": "2 capsules every 6 to 8 hours, as needed",
+      "max_per_day": "8 capsules in any 24-hour period",
+      "label_directions_full": "Directions do not take more than 8 capsules in any 24-hour period this adult product is not intended for use in children under 12 years of age age dose adults and children 12 years and over take 2 capsules every 6 to 8 hours, as needed children under 12 years do not use",
+      "do_not_use": "you are now taking a prescription monoamine oxidase inhibitor (MAOI) (certain drugs for depression, psychiatric, or emotional conditions, or Parkinson's disease), or for 2 weeks after stopping the MAOI drug. If you do not know if your prescription drug contains an MAOI, ask a doctor or pharmacist before taking this product.",
+      "ask_doctor": "a cough that occurs with too much phlegm (mucus) a cough that lasts or is chronic as occurs with smoking, asthma, or emphysema",
+      "ask_doctor_or_pharmacist": "not on label",
+      "stop_use": "cough lasts for more than 7 days, comes back, or is accompanied by fever, rash, or persistent headache. These could be signs of a serious condition.",
+      "pregnancy_or_breast_feeding": "ask a health professional before use.",
+      "when_using": "not on label",
+      "other_label_warnings": {},
+      "source_notes": []
+    },
+    {
+      "generic_name": "famotidine",
+      "strength_and_form": "Active ingredient (in each tablet) Famotidine USP 10 mg",
+      "label_product": "Famotidine (Wal-Mart Stores, Inc.)",
+      "label_set_id": "018b02e8-1005-4736-a4fc-962881f52adf",
+      "label_effective_date": "20250315",
+      "complaints": [
+        "heartburn"
+      ],
+      "label_uses": "Uses relieves heartburn associated with acid indigestion and sour stomach prevents heartburn associated with acid indigestion and sour stomach brought on by eating or drinking certain food and beverages",
+      "adult_dose": "to relieve symptoms, swallow 1 tablet with a glass of water (do not chew); to prevent symptoms, swallow 1 tablet with a glass of water 15 to 60 minutes before eating food or drinking beverages that cause heartburn",
+      "max_per_day": "2 tablets in 24 hours",
+      "label_directions_full": "Directions adults and children 12 years and over: to relieve symptoms, swallow 1 tablet with a glass of water. Do not chew. to prevent symptoms, swallow 1 tablet with a glass of water at any time from 15 to 60 minutes before eating food or drinking beverages that cause heartburn do not use more than 2 tablets in 24 hours children under 12 years: ask a doctor",
+      "do_not_use": "you have trouble or pain swallowing food, vomiting with blood, or bloody or black stools. These may be signs of a serious condition. See your doctor. with other acid reducers",
+      "ask_doctor": "had heartburn over 3 months. This may be a sign of a more serious condition. heartburn with lightheadedness, sweating, or dizziness chest pain or shoulder pain with shortness of breath; sweating; pain spreading to arms, neck or shoulders; or lightheadedness frequent chest pain frequent wheezing, particularly with heartburn unexplained weight loss nausea or vomiting stomach pain kidney disease",
+      "ask_doctor_or_pharmacist": "taking a prescription drug. Acid reducers may interact with certain prescription drugs.",
+      "stop_use": "your heartburn continues or worsens you need to take this product for more than 14 days",
+      "pregnancy_or_breast_feeding": "ask a health professional before use.",
+      "when_using": "not on label",
+      "other_label_warnings": {
+        "Allergy alert": "Do not use if you are allergic to famotidine or other acid reducers"
+      },
+      "source_notes": []
+    },
+    {
+      "generic_name": "calcium carbonate",
+      "strength_and_form": "Active ingredient (per tablet) Calcium carbonate 750 mg",
+      "label_product": "Tums Chewy Bites Orange and Cream ES (Haleon US Holdings LLC)",
+      "label_set_id": "036ef1ed-32ef-46b8-8817-b3f63a014280",
+      "label_effective_date": "20250214",
+      "complaints": [
+        "heartburn"
+      ],
+      "label_uses": "Uses relieves heartburn acid indigestion sour stomach upset stomach associated with these symptoms",
+      "adult_dose": "chew 2-4 tablets as symptoms occur, or as directed by a doctor; chew or crush tablets completely before swallowing",
+      "max_per_day": "6 tablets in 24 hours; do not use the maximum dosage for more than 2 weeks, except under the advice and supervision of a doctor",
+      "label_directions_full": "Directions adults and children 12 years of age and over: chew 2-4 tablets as symptoms occur, or as directed by a doctor. Chew or crush tablets completely before swallowing. do not take for symptoms that persist for more than 2 weeks unless advised by a doctor",
+      "do_not_use": "not on label",
+      "ask_doctor": "not on label",
+      "ask_doctor_or_pharmacist": "presently taking a prescription drug. Antacids may interact with certain prescription drugs.",
+      "stop_use": "do not take for symptoms that persist for more than 2 weeks unless advised by a doctor",
+      "pregnancy_or_breast_feeding": "if pregnant do not take more than 6 tablets in 24 hours",
+      "when_using": "do not take more than 6 tablets in 24 hours if pregnant do not take more than 6 tablets in 24 hours do not use the maximum dosage for more than 2 weeks, except under the advice and supervision of a doctor",
+      "other_label_warnings": {},
+      "source_notes": [
+        "Stop use and ask a doctor if: no separate section; text taken from the label's dosage and administration section",
+        "Pregnancy / breastfeeding: no separate section; text taken from the label's when using section"
+      ]
+    },
+    {
+      "generic_name": "omeprazole magnesium",
+      "strength_and_form": "Active ingredient (in each capsule) Omeprazole delayed-release capsule 20 mg (equivalent to 20.6 mg omeprazole magnesium)",
+      "label_product": "omeprazole (Meijer, Inc.)",
+      "label_set_id": "0340ef94-d2b4-47af-a045-d0d031293984",
+      "label_effective_date": "20261027",
+      "complaints": [
+        "heartburn (frequent heartburn only: 2 or more days a week; not for immediate relief)"
+      ],
+      "label_uses": "Use treats frequent heartburn (occurs 2 or more days a week) not intended for immediate relief of heartburn; this drug may take 1 to 4 days for full effect",
+      "adult_dose": "for adults 18 years and older: swallow 1 capsule with a glass of water before eating in the morning, every day for 14 days; swallow whole, do not chew or crush",
+      "max_per_day": "1 capsule a day; do not use for more than 14 days or more often than every 4 months unless directed by a doctor",
+      "label_directions_full": "Directions for adults 18 years of age and older this product is to be used once a day (every 24 hours), every day for 14 days it may take 1 to 4 days for full effect; some people get complete relief of symptoms within 24 hours 14-Day Course of Treatment swallow 1 capsule with a glass of water before eating in the morning take every day for 14 days do not take more than 1 capsule a day do not use for more than 14 days unless directed by your doctor swallow whole. Do not chew or crush capsules. Repeated 14-Day Courses (if needed) you may repeat a 14-day course every 4 months do not take for more than 14 days or more often than every 4 months unless directed by a doctor children under 18 years of age: ask a doctor. Heartburn in children may sometimes be caused by a serious condition.",
+      "do_not_use": "you have: trouble or pain swallowing food, vomiting with blood, or bloody or black stools heartburn with lightheadedness, sweating or dizziness chest pain or shoulder pain with shortness of breath; sweating; pain spreading to arms, neck or shoulders; or lightheadedness frequent chest pain These may be signs of a serious condition. See your doctor.",
+      "ask_doctor": "had heartburn over 3 months. This may be a sign of a more serious condition. frequent wheezing, particularly with heartburn unexplained weight loss nausea or vomiting stomach pain",
+      "ask_doctor_or_pharmacist": "taking a prescription drug. Acid reducers may interact with certain prescription drugs.",
+      "stop_use": "your heartburn continues or worsens you need to take this product for more than 14 days you need to take more than 1 course of treatment every 4 months you get diarrhea you develop a rash or joint pain",
+      "pregnancy_or_breast_feeding": "ask a health professional before use.",
+      "when_using": "not on label",
+      "other_label_warnings": {
+        "Allergy alert": "do not use if you are allergic to omeprazole. Omeprazole may cause severe skin reactions. Symptoms may include: skin reddening blisters rash If an allergic reaction occurs, stop use and seek medical help right away."
+      },
+      "source_notes": []
+    },
+    {
+      "generic_name": "loperamide hydrochloride",
+      "strength_and_form": "Active ingredient (in each caplet) Loperamide HCl 2 mg",
+      "label_product": "Imodium A-D (Kenvue Brands LLC)",
+      "label_set_id": "01da76d0-1979-4c45-9d39-c72ae4e4ffe2",
+      "label_effective_date": "20250923",
+      "complaints": [
+        "diarrhea"
+      ],
+      "label_uses": "Use controls symptoms of diarrhea, including Travelers' Diarrhea",
+      "adult_dose": "2 caplets after the first loose stool; 1 caplet after each subsequent loose stool; drink plenty of clear fluids",
+      "max_per_day": "4 caplets in 24 hours",
+      "label_directions_full": "Directions drink plenty of clear fluids to help prevent dehydration caused by diarrhea find right dose on chart. If possible, use weight to dose; otherwise, use age. adults and children 12 years and over 2 caplets after the first loose stool; 1 caplet after each subsequent loose stool; but no more than 4 caplets in 24 hours children 9-11 years (60-95 lbs) 1 caplet after the first loose stool; 1/2 caplet after each subsequent loose stool; but no more than 3 caplets in 24 hours children 6-8 years (48-59 lbs) 1 caplet after the first loose stool; 1/2 caplet after each subsequent loose stool; but no more than 2 caplets in 24 hours children 2-5 years (34 to 47 lbs) ask a doctor children under 2 years (up to 33 lbs) do not use",
+      "do_not_use": "you have bloody or black stool",
+      "ask_doctor": "fever mucus in the stool a history of liver disease a history of abnormal heart rhythm",
+      "ask_doctor_or_pharmacist": "taking a prescription drug. Loperamide may interact with certain prescription drugs.",
+      "stop_use": "symptoms get worse diarrhea lasts for more than 2 days you get abdominal swelling or bulging. These may be signs of a serious condition.",
+      "pregnancy_or_breast_feeding": "ask a health professional before use.",
+      "when_using": "tiredness, drowsiness or dizziness may occur. Be careful when driving or operating machinery.",
+      "other_label_warnings": {
+        "Allergy alert": "Do not use if you have ever had a rash or other allergic reaction to loperamide HCl",
+        "Heart alert": "Taking more than directed can cause serious heart problems or death"
+      },
+      "source_notes": []
+    },
+    {
+      "generic_name": "bismuth subsalicylate",
+      "strength_and_form": "Active ingredient Bismuth subsalicylate 262 mg (each tablet contains 102 mg salicylate)",
+      "label_product": "Bismuth (Allegiant Health)",
+      "label_set_id": "015ca07a-f6b5-4741-a7b0-821cf6d4e418",
+      "label_effective_date": "20181107",
+      "complaints": [
+        "diarrhea",
+        "heartburn (upset stomach due to overindulgence in food and drink)"
+      ],
+      "label_uses": "Uses relieves travelers’ diarrhea diarrhea upset stomach due to overindulgence in food and drink including: heartburn indigestion nausea gas belching fullness",
+      "adult_dose": "chew or dissolve in mouth: 2 tablets (1 dose) every 1/2 hour or 4 tablets (2 doses) every hour as needed for diarrhea; 2 tablets (1 dose) every 1/2 hour as needed for overindulgence (upset stomach, heartburn, indigestion, nausea); drink plenty of clear fluids",
+      "max_per_day": "8 doses (16 tablets) in 24 hours; use until diarrhea stops but no more than 2 days",
+      "label_directions_full": "Directions chew or dissolve in mouth Adults and children over 12 years : 2 tablets (1 dose) every ½ hour or 4 tablets (2 doses) every hour as needed for diarrhea 2 tablets (1 dose) every 1/2 hour as needed for overindulgence (upset stomach, heartburn, indigestion, nausea) do not exceed 8 doses (16 tablets) in 24 hours use until diarrhea stops but no more than 2 days Children under 12 years of age: ask a doctor drink plenty of clear fluids to prevent dehydration caused by diarrhea",
+      "do_not_use": "you have an ulcer a bleeding problem bloody or black stool",
+      "ask_doctor": "fever mucus in the stool",
+      "ask_doctor_or_pharmacist": "taking any drug for anticoagulation (thinning the blood) diabetes gout arthritis",
+      "stop_use": "symptoms get worse or last more than 2 days ringing in the ears or loss of hearing occurs n diarrhea lasts more than 2 days",
+      "pregnancy_or_breast_feeding": "ask a health professional before use.",
+      "when_using": "a temporary, but harmless, darkening of the stool and/or tongue may occur",
+      "other_label_warnings": {
+        "Reye's syndrome": "Children and teenagers who have or are recovering from chicken pox or flu-like symptoms should not use this product. When using this product, if changes in behavior with nausea and vomiting occur, consult a doctor because these symptoms could be an early sign of Reye’s syndrome, a rare but serious illness.",
+        "Allergy alert": "Contains salicylate. Do not take if you are allergic to salicylates (including aspirin) taking other salicylate products"
+      },
+      "source_notes": []
+    }
+  ]
+}
